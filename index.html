@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>কাজ চাই — সারা বাংলাদেশের কাজ ও চাকরি</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--green:#14532d;--green2:#16a34a;--ink:#17221b;--muted:#647067;--line:#e5ebe6;--bg:#f5f8f5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#14532d,#15803d);color:white;padding:22px 16px 28px}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:800}.tag{font-size:13px;opacity:.9}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.post{background:#fff;color:var(--green)}.hero{padding:26px 0 4px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 8px}.hero p{margin:0 0 18px;opacity:.9}
+.search{display:grid;grid-template-columns:1.5fr 1fr auto;gap:9px;background:white;padding:9px;border-radius:16px;box-shadow:0 8px 24px #082c171c}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.search button,.primary{background:var(--green2);color:white}
+main{max-width:1050px;margin:24px auto;padding:0 16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0}
+.sectionhead h2{font-size:21px;margin:0}.count{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 2px 8px #102c1710}
+.card h3{margin:0 0 7px;font-size:18px}.company{font-weight:650;color:#355442}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;color:var(--muted);font-size:13px}
+.pill{background:#edf7ef;color:#176534;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.salary{font-weight:800;color:var(--green);margin:8px 0 13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions a{display:inline-block;text-decoration:none;background:#eaf6ed;color:#14532d;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px}
+.empty{grid-column:1/-1;background:white;border:1px dashed #b8c9bc;border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:28px 16px;font-size:13px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 20px 70px #0004}
+dialog::backdrop{background:#07180dcc}.modal{padding:22px}.modal h2{margin:0 0 15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{margin-bottom:11px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.full{grid-column:1/-1}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.secondary{background:#eef2ef;color:#26382b}
+.notice{background:#fff7df;border:1px solid #f0dfaa;padding:12px 14px;border-radius:12px;font-size:13px;color:#604d16;margin:16px 0}
+@media(max-width:650px){.search{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div><div class="brand">🟢 কাজ চাই</div><div class="tag">সারা বাংলাদেশের কাজ ও চাকরি খুঁজুন</div></div><button class="post" id="openPost">＋ কাজের বিজ্ঞাপন দিন</button></div>
+  <div class="hero"><h1>আপনার পরের কাজটি খুঁজে নিন</h1><p>এলাকা, পেশা বা কাজের ধরন লিখে খুঁজুন।</p>
+   <div class="search"><input id="q" placeholder="যেমন: হেলপার, ড্রাইভার, দোকান কর্মী"><select id="district"><option value="">সব জেলা</option></select><button id="searchBtn">কাজ খুঁজুন</button></div>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="notice">এটি “কাজ চাই” অ্যাপের প্রাথমিক পরীক্ষামূলক সংস্করণ। এখানে পোস্ট করা বিজ্ঞাপন এই ডিভাইসের ব্রাউজারেই সংরক্ষিত থাকে; সবার কাছে প্রকাশ করতে পরে অনলাইন ডাটাবেস ও অ্যাডমিন ব্যবস্থা যুক্ত করতে হবে।</div>
+ <div class="sectionhead"><h2>সাম্প্রতিক কাজের বিজ্ঞাপন</h2><span class="count" id="count"></span></div>
+ <section class="cards" id="jobs"></section>
+</main>
+<footer>© কাজ চাই — নিরাপদে কাজ খুঁজুন। চাকরি দেওয়ার নামে কাউকে অগ্রিম টাকা দেবেন না।</footer>
+<dialog id="postDialog"><form class="modal" id="jobForm">
+ <h2>নতুন কাজের বিজ্ঞাপন</h2>
+ <div class="formgrid">
+  <div class="field full"><label>কাজের নাম *</label><input name="title" required placeholder="যেমন: দোকানের সেলসম্যান"></div>
+  <div class="field"><label>প্রতিষ্ঠান / নিয়োগকর্তা</label><input name="company" placeholder="প্রতিষ্ঠানের নাম"></div>
+  <div class="field"><label>জেলা *</label><select name="district" required id="postDistrict"></select></div>
+  <div class="field"><label>এলাকা / উপজেলা</label><input name="area" placeholder="যেমন: শ্রীনগর"></div>
+  <div class="field"><label>বেতন</label><input name="salary" placeholder="যেমন: ১২,০০০–১৫,০০০ টাকা"></div>
+  <div class="field"><label>কাজের ধরন</label><select name="type"><option>ফুল-টাইম</option><option>পার্ট-টাইম</option><option>দৈনিক / অস্থায়ী</option><option>চুক্তিভিত্তিক</option></select></div>
+  <div class="field"><label>যোগাযোগের ফোন *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div>
+  <div class="field full"><label>কাজের বিস্তারিত</label><textarea name="details" rows="3" placeholder="যোগ্যতা, ডিউটির সময় ও অন্যান্য তথ্য"></textarea></div>
+ </div>
+ <div class="modalactions"><button type="button" class="secondary" id="closePost">বাতিল</button><button class="primary" type="submit">বিজ্ঞাপন সংরক্ষণ</button></div>
+</form></dialog>
+<script>
+const districts=["ঢাকা","মুন্সিগঞ্জ","নারায়ণগঞ্জ","গাজীপুর","নরসিংদী","চট্টগ্রাম","কুমিল্লা","ফেনী","নোয়াখালী","কক্সবাজার","রাজশাহী","বগুড়া","রংপুর","দিনাজপুর","খুলনা","যশোর","বরিশাল","সিলেট","ময়মনসিংহ","অন্যান্য"];
+const sample=[
+ {title:"দোকানের বিক্রয়কর্মী",company:"স্থানীয় সুপার শপ",district:"ঢাকা",area:"মিরপুর",salary:"আলোচনা সাপেক্ষে",type:"ফুল-টাইম",phone:"01700000000",details:"অভিজ্ঞতা থাকলে অগ্রাধিকার।"},
+ {title:"নির্মাণ শ্রমিক / হেলপার",company:"স্থানীয় ঠিকাদার",district:"মুন্সিগঞ্জ",area:"শ্রীনগর",salary:"দৈনিক ৬০০–৮০০ টাকা",type:"দৈনিক / অস্থায়ী",phone:"01800000000",details:"কাজের সময় ও শর্ত ফোনে জেনে নিন।"}
+];
+const key="kajchai_jobs_v1";
+let jobs=JSON.parse(localStorage.getItem(key)||"null")||sample;
+const $=id=>document.getElementById(id);
+function options(el,first){el.innerHTML=(first?'<option value="">'+first+'</option>':'')+districts.map(d=>`<option>${d}</option>`).join("")}
+options($("district"),"সব জেলা"); options($("postDistrict"),"জেলা নির্বাচন করুন");
+function save(){localStorage.setItem(key,JSON.stringify(jobs))}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("q").value.trim().toLowerCase(), d=$("district").value;
+ const found=jobs.filter(j=>(!d||j.district===d)&&(!q||[j.title,j.company,j.district,j.area,j.details].join(" ").toLowerCase().includes(q)));
+ $("count").textContent=found.length+"টি বিজ্ঞাপন";
+ $("jobs").innerHTML=found.length?found.map(j=>`<article class="card"><span class="pill">${esc(j.type)}</span><h3>${esc(j.title)}</h3><div class="company">${esc(j.company||"ব্যক্তিগত নিয়োগকর্তা")}</div><div class="meta"><span>📍 ${esc(j.area?j.area+", ":"")}${esc(j.district)}</span></div><div class="salary">${esc(j.salary||"বেতন আলোচনা সাপেক্ষে")}</div><p>${esc(j.details||"")}</p><div class="actions"><a href="tel:${esc(j.phone)}">☎ কল করুন</a><a target="_blank" rel="noopener" href="https://wa.me/88${esc(j.phone).replace(/\D/g,"").replace(/^88/,"")}">WhatsApp</a></div></article>`).join(""):'<div class="empty">এই খোঁজে কোনো বিজ্ঞাপন পাওয়া যায়নি। অন্য শব্দ বা জেলা দিয়ে চেষ্টা করুন।</div>';
+}
+$("searchBtn").onclick=render;$("district").onchange=render;$("q").oninput=render;
+$("openPost").onclick=()=>$("postDialog").showModal();$("closePost").onclick=()=>$("postDialog").close();
+$("jobForm").onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));jobs.unshift(data);save();render();e.target.reset();$("postDialog").close();alert("এই ডিভাইসে বিজ্ঞাপনটি সংরক্ষিত হয়েছে। অনলাইনে সবার কাছে দেখাতে সার্ভার যুক্ত করতে হবে।")};
+render();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body></html>
